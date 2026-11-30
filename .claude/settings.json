@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(npx wrangler *)", "Bash(node --check *)", "Bash(git status *)", "Bash(git diff *)"],
+    "deny": ["Bash(rm -rf *)"]
+  }
+}
