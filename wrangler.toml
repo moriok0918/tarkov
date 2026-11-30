@@ -1,0 +1,10 @@
+name = "tarkov-gamebook"
+pages_build_output_dir = "."
+compatibility_date = "2024-11-01"
+
+# D1データベースを作成した後、database_id を自分のものに書き換える。
+# 作成: wrangler d1 create tarkov-db
+[[d1_databases]]
+binding = "DB"
+database_name = "tarkov-db"
+database_id = "b4ac93c9-6288-4659-adca-71912cfc822c"
