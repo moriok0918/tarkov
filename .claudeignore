@@ -1,7 +1,0 @@
-# 依存・生成物・秘密情報（AI エージェント用 ignore）
-
-node_modules/
-.dev.vars
-.wrangler/
-dist/
-.DS_Store
