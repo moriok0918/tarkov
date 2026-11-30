@@ -1,0 +1,1 @@
+{"devDependencies":{"wrangler":"^3.90.0"},"name":"tarkov-gamebook","private":true,"type":"module","scripts":{"db:init":"wrangler d1 execute tarkov-db --file=./schema.sql","db:init:local":"wrangler d1 execute tarkov-db --local --file=./schema.sql","deploy":"wrangler pages deploy . --project-name tarkov-gamebook","dev":"wrangler pages dev ."},"version":"0.1.0"}
