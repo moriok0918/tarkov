@@ -101,8 +101,8 @@ $("actionForm").addEventListener("submit", (e) => {
 $("startRaidBtn").addEventListener("click", async () => {
   const data = await api("/api/state", { op: "start_raid" });
   state = data.state; render();
-  addEntry(`レイド#${state.raid.no} 開始。スタート地点（南・鉄道脇）。川向こうが脱出地点だ。`, "", "出撃");
-  setChoices(["倉庫群へ進む", "工事現場へ進む", "周囲を漁る"]);
+  addEntry(`レイド#${state.raid.no} 開始。FOB（西端・前線基地）。脱出地点は南東の林道だ。`, "", "出撃");
+  setChoices(["アスファルト道へ進む", "西側住宅区へ進む", "周囲を漁る"]);
 });
 $("extractBtn").addEventListener("click", async () => {
   const data = await api("/api/state", { op: "extract" });
@@ -129,7 +129,7 @@ $("resetBtn").addEventListener("click", async () => {
       addEntry(`レイド#${state.raid.no} の続きから再開します。現在地：${LOCATIONS[state.raid.location].name}`, "", "再開");
       setChoices(["周囲を確認する", "移動する", "所持品を確認する"]);
     } else if (state.lastRaidLog) {
-      addEntry("レイド#1は脱出成功で完了済み。スタッシュから装備を選んでレイド#2を開始できます。因縁：回路基板を奪った野良スカブが工事現場方面にいます。", "", "ハイドアウト");
+      addEntry("レイド#1（倉庫街区）は脱出成功で完了済み。次のレイドは住宅街区です。スタッシュから装備を選んで開始できます。東側はヴォルク社分隊が要塞化して占拠しています。", "", "ハイドアウト");
     }
   } catch (e) {
     $("connStatus").textContent = `接続エラー：${e.message}`;
