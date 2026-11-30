@@ -156,30 +156,66 @@ ${mapText}
   return { system, user };
 }
 
-export async function callGroq(env, system, user) {
-  if (!env.GROQ_API_KEY) return null;
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${env.GROQ_API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: env.GROQ_MODEL || "llama-3.3-70b-versatile",
-      temperature: 0.8,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    }),
-  });
-  if (!res.ok) return null;
-  const data = await res.json();
-  const text = data?.choices?.[0]?.message?.content || "";
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
+// LLM呼び出し。OpenRouter優先（モデル候補を順に試す自動フォールバック付き）。
+// OPENROUTER_API_KEY が無ければ Groq にフォールバックする。
+// モデル廃止・障害・JSON崩れのいずれでも次の候補を試し、全滅時のみ null を返す。
+export async function callLLM(env, system, user) {
+  const messages = [
+    { role: "system", content: system },
+    { role: "user", content: user },
+  ];
+  const attempts = [];
+  if (env.OPENROUTER_API_KEY) {
+    const models = [env.LLM_MODEL || "deepseek/deepseek-chat", "openai/gpt-oss-120b", "openrouter/free"];
+    for (const model of [...new Set(models)]) {
+      attempts.push({
+        url: "https://openrouter.ai/api/v1/chat/completions",
+        key: env.OPENROUTER_API_KEY,
+        model,
+        extraHeaders: { "HTTP-Referer": "https://tarkov-gamebook.pages.dev", "X-Title": "Suburban Gamebook" },
+      });
+    }
+  } else if (env.GROQ_API_KEY) {
+    attempts.push({
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      key: env.GROQ_API_KEY,
+      model: env.GROQ_MODEL || "openai/gpt-oss-120b",
+      extraHeaders: {},
+    });
   }
+
+  for (const a of attempts) {
+    try {
+      const res = await fetch(a.url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${a.key}`,
+          ...a.extraHeaders,
+        },
+        body: JSON.stringify({
+          model: a.model,
+          temperature: 0.8,
+          max_tokens: 2048,
+          response_format: { type: "json_object" },
+          messages,
+        }),
+      });
+      if (!res.ok) {
+        console.error(`LLM ${a.model}: HTTP ${res.status}`);
+        continue;
+      }
+      const data = await res.json();
+      const text = data?.choices?.[0]?.message?.content || "";
+      const parsed = JSON.parse(text);
+      if (parsed && typeof parsed.narration === "string") return parsed;
+      console.error(`LLM ${a.model}: GM形式でない応答`);
+    } catch (e) {
+      console.error(`LLM ${a.model}: ${e.message}`);
+    }
+  }
+  return null;
 }
+
+// 互換エイリアス（turn.js は callGroq 名で import している）
+export const callGroq = callLLM;
