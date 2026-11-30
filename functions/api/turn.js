@@ -23,10 +23,9 @@ export async function onRequestPost(context) {
     notes = applyDelta(state, gm.delta, dice);
     if (gm.delta?.log) state.raid.log.push(String(gm.delta.log).slice(0, 200));
   } else {
-    narration = "無線のようなノイズが頭をよぎり、状況がはっきりしない。（Groqに接続できませんでした。APIキーと通信状態を確認してください）";
+        narration = "無線のようなノイズが頭をよぎり、状況がはっきりしない。（LLMに接続できませんでした。APIキーと通信状態を確認してください）";
     choices = ["様子を見る", "周囲を警戒する"];
   }
-
   state.raid.turn += 1;
   state.raid.log.push(`T${state.raid.turn} [${dice.join("+")}] ${action} → ${narration.slice(0, 80)}…`);
   if (state.raid.hp <= 0) dieRaid(state);
