@@ -24,7 +24,7 @@ export async function saveState(env, state) {
 
 export async function onRequestGet(context) {
   const { state, persisted } = await loadState(context.env);
-  return Response.json({ state, persisted, hasGroqKey: !!context.env.GROQ_API_KEY });
+    return Response.json({ state, persisted, hasGroqKey: !!(context.env.OPENROUTER_API_KEY || context.env.GROQ_API_KEY) });
 }
 
 export async function onRequestPost(context) {
