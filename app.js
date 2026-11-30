@@ -123,7 +123,7 @@ $("resetBtn").addEventListener("click", async () => {
     const data = await api("/api/state");
     state = data.state;
     $("connStatus").textContent =
-      `${data.persisted ? "D1に保存中" : "DB未接続（保存されません）"}／Groqキー：${data.hasGroqKey ? "設定済み" : "未設定"}`;
+            `${data.persisted ? "D1に保存中" : "DB未接続（保存されません）"}／LLMキー：${data.hasGroqKey ? "設定済み" : "未設定"}`;
     render();
     if (state.raid) {
       addEntry(`レイド#${state.raid.no} の続きから再開します。現在地：${LOCATIONS[state.raid.location].name}`, "", "再開");
