@@ -13,9 +13,9 @@ export function newGameState() {
     rubles: SEED_RUBLES,
     stash: structuredClone(SEED_STASH),
     loadoutIds: ["ak_rifle", "ak_mag", "bandage", "painkiller", "knife", "radio", "backpack", "plate_carrier"],
-    raid: null, // { no, turn, hp, maxHp, location, bleeding, inventory: [], log: [] }
-    raidCount: 1, // レイド#1は完了済み。次が#2
-    reputation: { scav: 2 }, // セミョン搬送で上昇済み
+    raid: null,
+    raidCount: 1,
+    reputation: { scav: 2 },
     flags: { semyonDead: true, mishaAlly: true, mgActive: true, supplyCacheIntact: true },
   };
 }
@@ -82,7 +82,6 @@ export function applyDelta(state, delta, dice) {
   const notes = [];
 
   if (typeof delta.hp === "number" && delta.hp !== 0) {
-    // ダイス合計が低いターンは回復を無効化する等、最低限の整合性チェック
     const d = Math.max(-60, Math.min(40, Math.trunc(delta.hp)));
     raid.hp = Math.max(0, Math.min(raid.maxHp, raid.hp + d));
     notes.push(`体力 ${d > 0 ? "+" : ""}${d} → ${raid.hp}`);
@@ -95,13 +94,26 @@ export function applyDelta(state, delta, dice) {
     notes.push(`ルーブル ${d > 0 ? "+" : ""}${d} → ${state.rubles}`);
   }
 
-  if (typeof delta.location === "string" && LOCATIONS[delta.location]) {
-    const cur = LOCATIONS[raid.location];
-    if (delta.location === raid.location || cur.neighbors.includes(delta.location)) {
-      raid.location = delta.location;
-      notes.push(`現在地 → ${LOCATIONS[delta.location].name}`);
+  if (typeof delta.location === "string" && delta.location.trim()) {
+    let target = delta.location.trim();
+    if (!LOCATIONS[target]) {
+      // GMが日本語名で返してきた場合は拠点名からidを解決する
+      const all = Object.values(LOCATIONS);
+      const exact = all.find((l) => l.name === target);
+      const partial = all.filter((l) => l.name.includes(target) || target.includes(l.name));
+      if (exact) target = exact.id;
+      else if (partial.length === 1) target = partial[0].id;
+    }
+    if (LOCATIONS[target]) {
+      const cur = LOCATIONS[raid.location];
+      if (target === raid.location || cur.neighbors.includes(target)) {
+        raid.location = target;
+        notes.push(`現在地 → ${LOCATIONS[target].name}`);
+      } else {
+        notes.push(`移動却下（${LOCATIONS[target].name} は隣接していない）`);
+      }
     } else {
-      notes.push(`移動却下（${delta.location} は隣接していない）`);
+      notes.push(`移動却下（${delta.location} は不明な拠点）`);
     }
   }
 
@@ -109,7 +121,7 @@ export function applyDelta(state, delta, dice) {
     for (const it of delta.add_items.slice(0, 8)) {
       if (!it || typeof it.id !== "string") continue;
       const qty = Math.max(1, Math.min(30, Math.trunc(it.qty || 1)));
-      if (!ITEMS[it.id]) continue; // カタログ外のアイテムは採用しない
+      if (!ITEMS[it.id]) continue;
       addToList(raid.inventory, { id: it.id, qty });
       notes.push(`入手：${ITEMS[it.id].name} x${qty}`);
     }
@@ -131,6 +143,15 @@ export function buildPrompt(state, action, dice) {
   const invText = raid.inventory
     .map((s) => `${ITEMS[s.id]?.name || s.id} x${s.qty}${s.meta ? " " + JSON.stringify(s.meta) : ""}`)
     .join("、") || "なし";
+  const stashText = (state.stash || [])
+    .map((s) => `${ITEMS[s.id]?.name || s.id} x${s.qty}`)
+    .join("、") || "なし";
+  const catalogText = Object.entries(ITEMS)
+    .map(([id, it]) => `${id}=${it.name}`)
+    .join("、");
+  const neighborText = loc.neighbors
+    .map((id) => `${id}=${LOCATIONS[id].name}`)
+    .join("、");
   const mapText = Object.values(LOCATIONS)
     .map((l) => `${l.id}=${l.name}（隣接：${l.neighbors.join(",")}／危険度${l.danger}）`)
     .join("\n");
@@ -139,7 +160,10 @@ export function buildPrompt(state, action, dice) {
 ルール：
 - 数値の管理はエンジン側が行います。あなたは delta で変化を「提案」するだけです。
 - このターンのダイスは [${dice.join(", ")}]（2d6相当、合計${dice.reduce((a, b) => a + b, 0)}）。合計が高いほどプレイヤー有利、低いほど不利な結果にしてください。2や12は決定的な結果にします。
-- 移動は隣接拠点のみ。location の delta は拠点idで指定してください。
+- 【最重要】描写と delta は必ず一致させてください。描写の中でプレイヤーが別の拠点へ移動したら、delta.location に移動先の拠点id（英語）を必ず入れてください。移動の描写をしたのに location が空だと、ゲーム状態が進みません。移動しないターンでは location は空文字のままにしてください。
+- 移動は隣接拠点のみです。移動先に選べるのは「現在地の隣接」として提示された id だけです。
+- 【事実の厳守】アイテムや装備の有無は、下記のカタログ・所持品・スタッシュ一覧に基づいて答えてください。所持品にもスタッシュにも無い物を「ある」と言わないでください。スタッシュにある物は「スタッシュにある（このレイドには持ち出していない）」と正確に描写してください。
+- 物資を入手する描写（ルート、拾う、受け取る等）をしたら、add_items にカタログの id と個数を必ず入れてください。描写だけして add_items が空なのは禁止です。
 - アイテムの増減はカタログにある id のみ。弾薬・医療品の消費を忘れないでください。
 - プレイヤーを即死させるのは、ダイス合計2の場合か、明らかに無謀な行動のときだけにしてください。
 - 必ず次のJSONだけを返してください（前後に文章を付けない）：
@@ -149,8 +173,12 @@ export function buildPrompt(state, action, dice) {
 
   const user = `マップ：
 ${mapText}
-現在状態：レイド#${raid.no} ターン${raid.turn + 1}／現在地 ${loc.name}／体力 ${raid.hp}/${raid.maxHp}／出血 ${raid.bleeding ? "あり" : "なし"}／所持金 ${state.rubles}ルーブル／スカブ評判 ${state.reputation.scav}
-所持品：${invText}
+アイテムカタログ（id=名前。アイテムの増減はこのidで指定すること）：
+${catalogText}
+現在状態：レイド#${raid.no} ターン${raid.turn + 1}／現在地 ${loc.id}=${loc.name}／体力 ${raid.hp}/${raid.maxHp}／出血 ${raid.bleeding ? "あり" : "なし"}／所持金 ${state.rubles}ルーブル／スカブ評判 ${state.reputation.scav}
+現在地の隣接（この中への移動だけが可能。delta.location にはここのidを使うこと）：${neighborText}
+所持品（このレイドに持ち込んでいる物）：${invText}
+スタッシュ（拠点の保管庫。このレイドには持ち出していない）：${stashText}
 直近ログ：${raid.log.slice(-4).join(" / ")}
 プレイヤーの行動：${action}`;
   return { system, user };
@@ -208,7 +236,10 @@ export async function callLLM(env, system, user) {
       const data = await res.json();
       const text = data?.choices?.[0]?.message?.content || "";
       const parsed = JSON.parse(text);
-      if (parsed && typeof parsed.narration === "string") return parsed;
+      if (parsed && typeof parsed.narration === "string") {
+        parsed._model = a.model;
+        return parsed;
+      }
       console.error(`LLM ${a.model}: GM形式でない応答`);
     } catch (e) {
       console.error(`LLM ${a.model}: ${e.message}`);
