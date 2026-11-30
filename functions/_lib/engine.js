@@ -1,5 +1,5 @@
 // ゲームエンジン：状態管理はコード側で決定的に行い、LLMは描写とdelta提案だけを行う。
-import { LOCATIONS, FACTIONS, ITEMS, SEED_STASH, SEED_RUBLES } from "../../data/world.js";
+import { LOCATIONS, FACTIONS, ITEMS, SEED_STASH, SEED_RUBLES, START_LOCATION } from "../../data/world.js";
 
 export function rollDice(n = 2) {
   const buf = new Uint32Array(n);
@@ -16,7 +16,7 @@ export function newGameState() {
     raid: null, // { no, turn, hp, maxHp, location, bleeding, inventory: [], log: [] }
     raidCount: 1, // レイド#1は完了済み。次が#2
     reputation: { scav: 2 }, // セミョン搬送で上昇済み
-    flags: { circuitBoardStolen: true, cageLootLeft: true, semyonDead: true, mishaAlly: true },
+    flags: { semyonDead: true, mishaAlly: true, mgActive: true, supplyCacheIntact: true },
   };
 }
 
@@ -35,10 +35,10 @@ export function startRaid(state) {
     turn: 0,
     hp: 100,
     maxHp: 100,
-    location: "start",
+    location: START_LOCATION,
     bleeding: false,
     inventory: inv,
-    log: [`レイド#${state.raidCount} 開始。スタート地点（南・鉄道脇）。`],
+    log: [`レイド#${state.raidCount} 開始。FOB（西端・前線基地）。`],
   };
   return state;
 }
@@ -135,7 +135,7 @@ export function buildPrompt(state, action, dice) {
     .map((l) => `${l.id}=${l.name}（隣接：${l.neighbors.join(",")}／危険度${l.danger}）`)
     .join("\n");
 
-  const system = `あなたはタルコフ風オリジナルゲームブック「倉庫街区」のゲームマスターです。日本語で簡潔に、緊張感のある描写をしてください。
+  const system = `あなたはタルコフ風オリジナルゲームブック「住宅街区」のゲームマスターです。日本語で簡潔に、緊張感のある描写をしてください。
 ルール：
 - 数値の管理はエンジン側が行います。あなたは delta で変化を「提案」するだけです。
 - このターンのダイスは [${dice.join(", ")}]（2d6相当、合計${dice.reduce((a, b) => a + b, 0)}）。合計が高いほどプレイヤー有利、低いほど不利な結果にしてください。2や12は決定的な結果にします。
@@ -145,7 +145,7 @@ export function buildPrompt(state, action, dice) {
 - 必ず次のJSONだけを返してください（前後に文章を付けない）：
 {"narration":"描写（200〜400字）","choices":["選択肢1","選択肢2","選択肢3"],"delta":{"hp":0,"rubles":0,"location":"","bleeding":false,"add_items":[],"remove_items":[],"log":"短い要約"}}
 勢力設定：${FACTIONS}
-継続中の因縁：軍用回路基板を奪った野良スカブが工事現場方面にいる。西倉庫のケージには車両用バッテリーと燃料缶が残っている。ミーシャは協力者の地元スカブ。セミョンはレイド#1で死亡済み。`;
+継続中の状況：東側の塹壕網と家屋群はヴォルク社分隊が要塞化して占拠している。家屋6番にはPMCの補給集積がある。家屋5番には負傷した地元スカブが隠れていることがある。機関銃陣地は家屋7番から裏を取ると無力化できる。ミーシャは協力者の地元スカブ。セミョンは倉庫街区レイドで死亡済み。`;
 
   const user = `マップ：
 ${mapText}
