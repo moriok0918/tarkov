@@ -1,5 +1,5 @@
 // POST /api/turn {action: string}
-// サーバー側でダイスを振り、Groqに描写とdeltaを生成させ、検証して適用・保存する。
+// サーバー側でダイスを振り、LLMに描写とdeltaを生成させ、検証して適用・保存する。
 import { rollDice, applyDelta, buildPrompt, callGroq, dieRaid } from "../_lib/engine.js";
 import { loadState, saveState } from "./state.js";
 
@@ -23,11 +23,12 @@ export async function onRequestPost(context) {
     notes = applyDelta(state, gm.delta, dice);
     if (gm.delta?.log) state.raid.log.push(String(gm.delta.log).slice(0, 200));
   } else {
-        narration = "無線のようなノイズが頭をよぎり、状況がはっきりしない。（LLMに接続できませんでした。APIキーと通信状態を確認してください）";
+    narration = "無線のようなノイズが頭をよぎり、状況がはっきりしない。（LLMに接続できませんでした。APIキーと通信状態を確認してください）";
     choices = ["様子を見る", "周囲を警戒する"];
   }
+
   state.raid.turn += 1;
-  state.raid.log.push(`T${state.raid.turn} [${dice.join("+")}] ${action} → ${narration.slice(0, 80)}…`);
+  state.raid.log.push(`T${state.raid.turn} [${dice.join("+")}] ${action} → ${narration.slice(0, 80)}…${gm?._model ? `（model: ${gm._model}）` : ""}`);
   if (state.raid.hp <= 0) dieRaid(state);
 
   await saveState(env, state);
