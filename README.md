@@ -1,26 +1,24 @@
-# tarkov-gamebook → Skill形式ゲームブック「住宅街区」
+# tarkov-gamebook → Skill形式ゲームブック「ヴェルト経済特区」
 
-タルコフ風オリジナルゲームブックのリポジトリです。
+タルコフ風オリジナルゲームブックのリポジトリです。プレイヤーはスカブボスの1人として、幹部に指示を出し、架空のモスクワ経済特区の一角から支配地域を広げていきます。
 
-**2026-11-30 に形式を変更しました。** 以前のWebアプリ版（Cloudflare Pages + D1 + LLM API）は公開を停止し、現在は **AIエージェントがGMを務めるSkill形式** で運用しています。エージェント（Muse / Gemini / Grok / Claude Code 等）はまず [GAMEBOOK.md](GAMEBOOK.md) を読んでください。
+**2026-12-06 に形式を変更しました。** 以前のソロのレイド形式（「住宅街区」「旧ソ連軍武器庫」）は廃止し、現在は **overlord形式の領土拡大ゲーム** で運用しています。エージェント（Muse / Gemini / Grok / Claude Code 等）はまず [GAMEBOOK.md](GAMEBOOK.md) を読んでください。
 
-旧Web版のコードと関連ファイルは 2026-11-30 の整理で削除済みです。残っているのはSkill形式のファイルのみです。
+旧形式の世界設定は `archive/` に残してあります。所持金とスタッシュは旧セーブから引き継いでいます。
 
-## マップ「住宅街区」（250m × 250m）
+## マップ「ヴェルト経済特区」（14地区）
 
-![住宅街区の戦術地図](assets/suburban-map.png)
+![ヴェルト経済特区の地図](assets/moscow-sez-map.jpg)
 
-確定版の戦術地図（MAI-Image-2.7 で文字修正済み）。拠点定義（`skill/world.md`）がこの地図と一致することを検証済み。
+Geminiで生成した地図。地区定義（`skill/world.md`）がこの地図と一致することを検証済み。地区名は地図の英語ラベルをそのまま使う。
 
 - GMルール: `skill/SKILL.md`
 - 世界設定: `skill/world.md`
-- ゲーム状態（正本）: `state/save.json` — 永続するのは所持金とスタッシュのみ。レイドの履歴・正史・評判・フラグは保持せず、レイドが終わるたびに所持金とスタッシュだけを残して精算します
+- 生成テンプレート: `skill/generation.md`
+- ゲーム状態（正本）: `state/save.json` — 固定長ステータス、支配状況、確定イベント表、確定事実の要約、所持金とスタッシュを永続化する
 
-## マップ「旧ソ連軍武器庫」（第17地区武器庫）
+## 地区（14地区）
 
-![旧ソ連軍武器庫の平面図](assets/armory-map.png)
+Northwest Corner（開始地区・本拠）、Freight Yard、Railway Depot、North Market、Old Factory District、Central Plaza、East Industrial Park、West Residential Blocks、Old Town Quarter、South Warehouse District、South Gate、Green Belt Park、Riverbend Docks、Riverside Port
 
-1940年代建造の平屋武器庫（62.4m × 32.1m・17拠点）。室内戦中心の第2マップ。開始は車両庫・搬入口、脱出は正面玄関・内ホールのみ。
-
-- 世界設定: `skill/world-armory.md`
-- 所持金とスタッシュは住宅街区と共通（`state/save.json`）
+勝利条件：Central Plazaを支配し、支配地区が10地区以上になること。
