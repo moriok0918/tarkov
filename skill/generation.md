@@ -73,7 +73,7 @@
 - `base`: §2の内容（出現位置を含む）
 - `lieutenants`: §3の幹部6名と無名スカブの概数
 - `territory`: 14地区すべての支配段階。開始時は `Northwest Corner` だけ `支配` とする
-- `rubles` / `stash`: 旧セーブから引き継ぐ場合、そのままの値と内容を入れる。新規で引き継ぎがない場合は `rubles` を 0 にし、`stash` を空にする
+- `rubles` / `stash`: `rubles` を 0 にし、`stash` を空にする
 - `resources`: 食料・弾薬・医薬品・燃料の抽象値
 - `world`: 舞台は `moscow_sez` 固定。隣接勢力と初期反応
 - `status_block`: 固定長ステータス最新版（日数、現在地、ボス状態、本拠状態、幹部、兵力、次の確定イベント、対外認識）
