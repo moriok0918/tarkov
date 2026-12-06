@@ -4,98 +4,54 @@
 
 架空の紛争中のヴォルゴグラード経済特区を舞台とする、タルコフ風オリジナル設定。
 
-- 地図画像：`assets/vert-sez-map.jpg`（Gemini生成、14地区）
-- **正本は本ファイルの地区・隣接表**。地図は雰囲気と配置の参照用で、地図と本ファイルが食い違う場合は本ファイルを優先する
+- 地図画像：`assets/vert-sez-map.jpg`（14地区）
+- **正本は本ファイルの地区・隣接表**。地図と食い違う場合は本ファイルを優先する
 - 規模：環状道路を中心とする特区の一角。川が西と南を流れる
-- 技術・社会水準：現代。銃器・車両・無線が存在するが、特区のインフラは紛争で部分的に止まっている
+- 技術・社会水準：現代。銃器・車両・無線はあるが、インフラは紛争で部分的に止まっている
 
 ## 背景
 
-- 首都・最高議会で指導層が相次いで急逝・重病化した。原因は未知のCBRNの疑いがあるが、兵器の正体も犯人も不明のままで、特区では噂レベルの話として扱う。兵器の使用は最高議会と指導層に限定されたものとみられ、ヴェルト経済特区の街が住めることと矛盾しない。
-- その混乱で国防軍、軍事省、内務防衛軍が分裂した。特区にいるのは内務防衛軍の分遣隊だけで、内務防衛軍全体ではない。分遣隊は特区内の検問と警備を担っている。
-- 分遣隊は特区管理局を取り込み、表向きは管理局として振る舞っているが、実権は分遣隊が握っている。検問の兵士は分遣隊員である。
-- ドニエプリアが侵攻しているが、前線は特区から遠く、膠着している。特区に直接影響するのは、中央からの増援が来ない、物資が届かない、という形だけである。ヴォルゴグラード市街にドニエプリア軍が入っているわけではない。
-- その隙に民間軍事会社ヴォルク社が蜂起し、東側の工業地帯を押さえた。特区における最大の武装勢力である。
-- 潜伏していたIS-Hもゲリラ化した。領土を持たない小さなセルとして活動し、襲撃や工作を起こす脅威である。交渉できないワイルドカードとして扱う。
+- 首都で指導層が相次いで急逝・重病化し、国防軍・軍事省・内務防衛軍が分裂した。特区にいるのは内務防衛軍の分遣隊だけで、分遣隊が特区管理局を取り込み、表向きは管理局として検問と警備を担う
+- 前線は特区から遠く膠着している。特区への影響は増援が来ない・物資が届かない形だけである
+- その隙にPMCヴォルク社が蜂起して東側の工業地帯を押さえた。特区最大の武装勢力である
 
-## 用語集（固定設定）
+## 季節と避難（固定設定）
 
-背景・勢力の枠組みで使う固有名の索引。定義の正本は背景・各節にあり、食い違う場合は背景・各節を優先する。
-
-- ヴェルト経済特区：本作の舞台
-- ヴォルゴグラード／ヴォルゴグラード市街：特区が属する架空の都市とその市街地
-- 首都・最高議会：首都の中枢
-- 国防軍／軍事省／内務防衛軍：混乱で分裂した組織。特区にいるのは内務防衛軍の分遣隊だけ
-- ドニエプリア／ドニエプリア軍：侵攻している架空の勢力とその軍
-- ヴォルク社：東側の工業地帯を押さえる民間軍事会社
-- IS-H：領土を持たない小さなゲリラの集団
-
-## 季節と避難状況（固定設定）
-
-- 季節は6月（初夏）で固定する。支配開始1日目を6月1日とし、以降は日数を暦に重ねる（6日目は6月6日）。気温は18〜22℃程度で、日が長く、雪はない。川は凍らない。
-- 天候は1日に1回だけ決め、その日内では変えない。6日目の川の増水は天候次第で前後する。
-- 住民の約8割が公式避難を完了し、特区は「都市としての機能」から「軍事・防衛拠点」へ切り替わる転換点にある。以下はその内訳である。
-- 商業の消滅と配給への移行：スーパーマーケット、銀行支店、郵便局などが攻撃の激化と従業員の避難で次々と閉鎖・撤退し、ATMも停止している。残った約2割の住民は、ボランティアや自治体、支援団体が運び込む食料・飲料水・生活必需品の配給に頼って生活する。正式な店舗はほぼなく、North Marketに残るのは商人組合と闇市だけである。
-- インフラの修理不能ライン：砲撃や滑空爆弾、FPVドローンによる攻撃が日常化し、破壊された変電所や水道管を修理する作業員自体の安全が確保できない。地区単位で電気・ガス・水道が恒久的に止まり始めている。携帯電話の基地局も破壊・電力喪失で連絡が途絶えがちになり、外部の家族との安否確認や避難要請の連絡も困難になっている。
-- 行政・医療の縮小：自治体や警察の主な業務は通常の行政サービスから「残留住民（特に子どもや高齢者）の避難説得・移送」と「略奪の取り締まり・検問」へシフトしている。病院の機材や専門医は安全な後方へ疎開し、現地には救急処置や応急手当のみを行う最小限の医療チームだけが残る。
-- 街の要塞化と日常の喪失：住民が8割いなくなった住宅街や大通りには、対戦車障害物（竜の歯）や有刺鉄線が設置され、空き家は軍の監視所や防衛拠点として使われ始めている。日中でも頭上を偵察ドローンや攻撃ドローンが飛び交うため、住民は水汲みや配給の受け取りなど、命がけの短時間以外は自宅や地下室から出られない。
-- 残留民の分布：残った約2割は老人、病人、頑として動かない者、インフラ維持の作業員、行くあてのない者などで、West Residential Blocks、Old Town Quarter、North Market周辺、Green Belt Parkの縁に偏って残っている。Freight Yardや工業地区はほぼ無人である。残留民の正確な人数は数えず、地区の特性として扱う。
+- 季節は6月（初夏）固定。支配開始1日目は6月1日。気温18〜22℃、日が長く、川は凍らない。天候は1日1回だけ決める
+- 住民の約8割が公式避難を完了し、残り約2割は老人・病人・作業員などが West Residential Blocks、Old Town Quarter、North Market周辺、Green Belt Parkの縁に残り、配給に頼って生活する。正式な店舗はほぼなく、North Marketに商人組合と闇市が残るだけである
 
 ## 地区一覧（隣接は双方向）
 
-| 地区 | 位置 | 性格 | 隣接 | メモ |
-|---|---|---|---|---|
-| Northwest Corner | 北西の角 | 辺境・隠れ家向き | Freight Yard、West Residential Blocks | 川の東側。Freight Yardの西、West Residential Blocksの北。見つかりにくい |
-| Freight Yard | 北 | 貨物ヤード・鉄道 | Northwest Corner、Railway Depot、North Market | 鉄道の引き込み線と倉庫 |
-| Railway Depot | 北・東寄り | 車両基地 | Freight Yard、Old Factory District、North Market | 車両の整備と部品 |
-| North Market | 北中央 | 市場 | Freight Yard、Railway Depot、Old Factory District、Central Plaza、West Residential Blocks | 特区の北の市場 |
-| Old Factory District | 北東 | 旧工場 | Railway Depot、North Market、Central Plaza、East Industrial Park | 灰色の工場建物 |
-| Central Plaza | 中央 | 特区の中心 | North Market、Old Factory District、East Industrial Park、South Gate、Old Town Quarter、West Residential Blocks | 環状道路の中心にある円形の広場 |
-| East Industrial Park | 東 | 工業団地 | Old Factory District、Central Plaza、Riverside Port | 工業建物 |
-| West Residential Blocks | 西 | 住宅街 | Northwest Corner、North Market、Central Plaza、South Warehouse District、Old Town Quarter | 小さな住宅が並ぶ |
-| Old Town Quarter | 南西中央 | 旧市街 | Central Plaza、West Residential Blocks、South Warehouse District、South Gate、Green Belt Park | 古い低層の建物 |
-| South Warehouse District | 南西 | 倉庫街・川岸 | West Residential Blocks、Old Town Quarter、Green Belt Park、Riverbend Docks | 川岸の倉庫 |
-| South Gate | 南中央 | 南の門 | Central Plaza、Old Town Quarter、Green Belt Park、Riverside Port | 南への道路出口 |
-| Green Belt Park | 南 | 緑地帯 | Old Town Quarter、South Warehouse District、South Gate、Riverbend Docks、Riverside Port | 木のある緑地 |
-| Riverbend Docks | 南西・川の曲がり | 河岸の船着き場 | South Warehouse District、Green Belt Park、Riverside Port | 川の曲がりに面した小さな船着き場 |
-| Riverside Port | 南東・川沿い | 港 | East Industrial Park、South Gate、Green Belt Park、Riverbend Docks | 川沿いの港。南東の広い空き地はこの地区の区域とする |
+| 地区 | 隣接 | 支配時の効果 |
+|---|---|---|
+| Northwest Corner | Freight Yard、West Residential Blocks | 防衛に有利。収入はほぼなし |
+| Freight Yard | Northwest Corner、Railway Depot、North Market | 弾薬・物資の流通 |
+| Railway Depot | Freight Yard、Old Factory District、North Market | 修理・部品 |
+| North Market | Freight Yard、Railway Depot、Old Factory District、Central Plaza、West Residential Blocks | ソヴリン収入（中）。情報が集まる |
+| Old Factory District | Railway Depot、North Market、Central Plaza、East Industrial Park | 生産・部品 |
+| Central Plaza | North Market、Old Factory District、East Industrial Park、South Gate、Old Town Quarter、West Residential Blocks | 影響力。特区全体への認識が上がる |
+| East Industrial Park | Old Factory District、Central Plaza、Riverside Port | 燃料・資材 |
+| West Residential Blocks | Northwest Corner、North Market、Central Plaza、South Warehouse District、Old Town Quarter | 人員・食料 |
+| Old Town Quarter | Central Plaza、West Residential Blocks、South Warehouse District、South Gate、Green Belt Park | 人員・隠れ家・情報 |
+| South Warehouse District | West Residential Blocks、Old Town Quarter、Green Belt Park、Riverbend Docks | 保管。スタッシュ容量が増える |
+| South Gate | Central Plaza、Old Town Quarter、Green Belt Park、Riverside Port | 通行料（小）。南への出口 |
+| Green Belt Park | Old Town Quarter、South Warehouse District、South Gate、Riverbend Docks、Riverside Port | 食料。隠蔽に有利 |
+| Riverbend Docks | South Warehouse District、Green Belt Park、Riverside Port | 川の密輸（小） |
+| Riverside Port | East Industrial Park、South Gate、Green Belt Park、Riverbend Docks | ソヴリン収入（大）。川の密輸 |
 
-代表的な経路：Northwest Corner → Freight Yard → North Market → Central Plaza（3手）。Northwest Corner → West Residential Blocks → Central Plaza（2手）。Central Plaza → South Gate → Riverside Port（2手）。Riverbend Docks → Green Belt Park → South Gate → Central Plaza（3手）。
+収入の具体額はGMが情勢から決め、セーブの確定事実に残す。地区を失えば収入も失う。
 
-## 地図と接続の判定
+## 移動・接続の判定
 
-- 移動・攻撃・補給ができるかどうかは、上の隣接表だけで判定する。地図上で近接して見えても、隣接表に無い接続は無いものとする
-- 川を渡れるのは、西側の橋（West Residential BlocksとSouth Warehouse Districtの間）と南側の橋（Green Belt Parkの南）の2か所だけとする。橋のない場所での渡河は、PC・幹部の能力として明示されている場合に限り、GMがその都度可否と代償を示す
-- 距離感：隣接1地区の移動は徒歩で1〜2時間、車両があれば短縮される。WorldClockの時間経過はこの距離感と矛盾させない
+- 移動・攻撃・補給は上の隣接表だけで判定する。隣接1地区の移動は徒歩1〜2時間
+- 川を渡れるのは西側の橋（West Residential BlocksとSouth Warehouse Districtの間）と南側の橋（Green Belt Parkの南）の2か所だけとする
 
 ## 支配段階
 
 `未接触` → `潜伏・噂` → `争奪中` → `支配` → `要塞化`
 
-- 支配すると、その地区の収入・効果が1日単位で入る。争奪中は収入なし
-- 要塞化は支配済みの地区だけ可能で、防衛に有利になる代わりに資材と人員が要る
+- 支配するとその地区の効果が1日単位で入る。争奪中は収入なし。要塞化は支配済みのみ可
 - 支配地区の数は `state/save.json` の `territory` が正本
-
-## 地区の収入・効果の目安（1日単位）
-
-| 地区 | 支配時の効果 |
-|---|---|
-| Northwest Corner | 防衛に有利。収入はほとんどない |
-| Freight Yard | 弾薬・物資の流通。弾薬の調達が楽になる |
-| Railway Depot | 修理・部品。車両と武器の修理が楽になる |
-| North Market | ソヴリン収入（中）。情報が集まる |
-| Old Factory District | 生産・部品。資材が入る |
-| Central Plaza | 影響力。特区全体への認識が上がる |
-| East Industrial Park | 燃料・資材 |
-| West Residential Blocks | 人員・食料 |
-| Old Town Quarter | 人員・隠れ家・情報 |
-| South Warehouse District | 保管。スタッシュ容量が増える |
-| South Gate | 通行料（ソヴリン収入・小）。南への出口 |
-| Green Belt Park | 食料。隠蔽に有利 |
-| Riverbend Docks | 川の密輸（ソヴリン収入・小） |
-| Riverside Port | ソヴリン収入（大）。川の密輸 |
-
-収入の具体的な額はGMがその時の情勢から決め、セーブの確定事実に残す。地区を失えば収入も失う。
 
 ## 勢力の枠組み
 
@@ -105,76 +61,26 @@
 - **ライバルのスカブボス**：西側に1人。領土を奪い合う相手で、交渉も裏切りもありうる。野良スカブはこのボスの配下または流れ者として扱い、独立勢力としない
 - **特区管理局（内務防衛軍分遣隊）**：表の顔は特区管理局、実権は背景の分遣隊。検問・通行料の交渉相手で、南側・住宅街の守備も担う。旧・地元自警団は分遣隊の末端として吸収され、独立勢力としない
 - **特区の商人組合／闇市**：中立の交易相手。相場と密輸ルートを握る
-- **IS-Hのセル**：常駐勢力とせず、確定イベントとしてのみ登場するゲリラ。襲撃や工作を起こす脅威で、交渉できない。
+- **IS-Hのセル**：常駐勢力とせず、確定イベントとしてのみ登場するゲリラ。襲撃や工作を起こす脅威で、交渉できない
 
 ## アイテムカタログ（実名で管理する）
 
 | 名前 | 種別 | 重量kg | 概算価値Є | 備考 |
 |---|---|---|---|---|
-| SVDドラグノフ（PSO-1 4倍スコープ） | weapon | 4.5 | 42,000 | 弾: 7.62×54mmR |
 | AKM | weapon | 3.8 | 28,000 | 弾: 7.62×39mm |
-| Baikal MP-133 | weapon | 3.2 | 9,000 | ポンプ式。弾: 12/70 |
+| Baikal MP-133 | weapon | 3.2 | 9,000 | 弾: 12/70 |
 | マカロフ PM | weapon | 0.7 | 9,000 | 弾: 9x18mm |
-| マカロフ用サイレンサー | gear | 0.3 | 4,500 | マカロフ PM用 |
-| SV-98（売却用） | loot | 4.2 | 35,000 | 弾: 7.62×54mmR |
-| 破損したAK-74M（部品取り） | loot | 3.0 | 6,000 | |
-| 6B45アーマーベスト（良好） | armor | 6.0 | 30,000 | |
-| 6B3TMアーマーリグ | armor | 4.5 | 19,000 | 中古 |
-| 7.62×54mmR弾 | ammo | 0.03 | 120 | SVD／SV-98共用 |
+| SVDドラグノフ（PSO-1 4倍スコープ） | weapon | 4.5 | 42,000 | 弾: 7.62×54mmR |
+| PPSh-41 | weapon | 3.6 | 16,000 | 弾: 7.62×25mm |
 | 7.62×39mm弾 | ammo | 0.02 | 60 | AKM用 |
-| AKM用30連マガジン | ammo | 0.9 | 2,500 | |
-| マカロフ用8連マガジン | ammo | 0.1 | 1,200 | |
-| マカロフ用84連ドラムマガジン | ammo | 0.6 | 6,500 | マカロフ PM用 |
 | 9x18mm弾 | ammo | 0.01 | 50 | マカロフ PM用 |
+| 7.62×54mmR弾 | ammo | 0.03 | 120 | SVD用 |
+| 7.62×25mm弾 | ammo | 0.01 | 40 | PPSh-41用 |
 | 12/70 00バックショット | ammo | 0.05 | 90 | MP-133用 |
 | F-1破片手榴弾 | throwable | 0.6 | 8,000 | |
-| 閃光弾 | throwable | 0.4 | 6,000 | |
 | モルヒネ注射器 | med | 0.1 | 12,000 | |
-| プロメドール注射器 | med | 0.1 | 15,000 | |
-| CAT止血帯 | med | 0.1 | 3,000 | |
 | 包帯 | med | 0.1 | 800 | |
-| 鎮痛剤 | med | 0.05 | 1,500 | |
-| 鉄製バール | tool | 1.2 | 1,200 | |
-| 錆びたナイフ | weapon | 0.3 | 300 | |
 | R-187P1軍用無線機＋ヘッドセット | gear | 0.5 | 9,000 | |
-| 小型軍用バックパック | gear | 1.0 | 11,000 | |
-| 軍用回路基板 | loot | 0.4 | 45,000 | |
-| 車両用バッテリー | loot | 12.0 | 38,000 | |
-| 燃料缶 | loot | 8.0 | 22,000 | |
-| ダクトテープ | loot | 0.2 | 2,000 | |
-| ボルト | loot | 0.1 | 700 | |
 | 魚の缶詰 | food | 0.3 | 900 | |
-| 水ボトル（半分） | food | 0.4 | 600 | |
-| チョコバー | food | 0.1 | 700 | |
-| AK-74M | weapon | 3.3 | 26,000 | 弾: 5.45x39mm |
-| AKS-74U | weapon | 2.7 | 22,000 | 弾: 5.45x39mm |
-| 5.45x39mm弾 | ammo | 0.02 | 50 | AK-74系用 |
-| 5.45mm用30連マガジン | ammo | 0.7 | 2,200 | AK-74系用 |
-| チェストリグ | gear | 1.0 | 5,000 | |
-| バックパック（鹵獲品） | gear | 1.0 | 8,000 | 中古 |
-| PMC用無線機（鹵獲品） | gear | 0.5 | 7,000 | 中古 |
-| モシン・ナガン M1891/30 | weapon | 4.0 | 12,000 | 弾: 7.62×54mmR。内蔵5連 |
-| モシン・ナガン M1944 | weapon | 3.9 | 13,000 | 弾: 7.62×54mmR。折畳式銃剣付き |
-| モシン・ナガン狙撃仕様（PUスコープ） | weapon | 4.6 | 24,000 | 弾: 7.62×54mmR |
-| SVT-40 | weapon | 3.9 | 22,000 | 半自動。弾: 7.62×54mmR |
-| SKS-45 | weapon | 3.8 | 20,000 | 半自動。弾: 7.62×39mm。内蔵10連。希少枠 |
-| AK-47 | weapon | 4.3 | 38,000 | 弾: 7.62×39mm。希少枠（1作戦に1丁まで） |
-| PPSh-41 | weapon | 3.6 | 16,000 | 弾: 7.62×25mm |
-| PPS-43 | weapon | 3.0 | 14,000 | 弾: 7.62×25mm。折畳銃床 |
-| DP28 | weapon | 9.3 | 30,000 | 軽機関銃。弾: 7.62×54mmR |
-| PTRD-41 | weapon | 17.3 | 18,000 | 対戦車ライフル（単発）。弾: 14.5×114mm。非常に重い |
-| トカレフ TT-33 | weapon | 0.9 | 7,000 | 弾: 7.62×25mm |
-| ナガン M1895 | weapon | 0.8 | 6,000 | リボルバー。弾: 7.62×38mmR |
-| 破損したSVT-40（部品取り） | loot | 3.5 | 5,000 | |
-| 7.62×25mm弾 | ammo | 0.01 | 40 | PPSh-41／PPS-43／TT-33共用 |
-| PPSh-41用71連ドラムマガジン | ammo | 1.2 | 5,500 | |
-| PPSh-41用35連マガジン | ammo | 0.6 | 2,000 | PPS-43用とは互換性なし |
-| PPS-43用35連マガジン | ammo | 0.6 | 1,800 | PPSh-41用とは互換性なし |
-| トカレフ用8連マガジン | ammo | 0.1 | 900 | TT-33用 |
-| SVT-40用10連マガジン | ammo | 0.4 | 1,800 | |
-| AK-47用30連マガジン | ammo | 0.9 | 2,500 | AKM用30連マガジンと共用可 |
-| DP28用47連パンマガジン | ammo | 1.6 | 4,000 | |
-| 7.62×38mmR弾 | ammo | 0.02 | 60 | ナガン M1895用 |
-| 14.5×114mm弾 | ammo | 0.2 | 800 | PTRD-41用 |
 
-新しい銃を出すときは実名で追加し、弾薬は口径で共用する（例: モシン・ナガンは 7.62×54mmR）。
+新しい銃・品目は既存品の価格帯を目安に妥当な額でGMが追加し、弾薬は口径で共用する。
